@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartCredit AI</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--navy:#102a43;--blue:#2563eb;--bg:#f3f6fb;--muted:#64748b;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px Inter,system-ui,Arial;color:#172b4d}
+header{background:var(--navy);color:white;padding:17px 24px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:20px;font-weight:800;letter-spacing:.2px}.brand span{color:#7dd3fc}
+.layout{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 60px)}
+aside{background:white;border-right:1px solid var(--line);padding:18px 12px}
+nav button{width:100%;text-align:left;border:0;background:white;padding:12px;border-radius:9px;margin:3px 0;color:#334155;cursor:pointer;font-size:14px}
+nav button.active,nav button:hover{background:#eaf1ff;color:#1d4ed8;font-weight:700}
+main{padding:26px;max-width:1400px;width:100%;margin:auto}
+h1{font-size:25px;margin:0 0 8px}h2{font-size:18px;margin:0 0 15px}.muted{color:var(--muted)}
+.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 3px 12px #102a4308}
+.stat{font-size:27px;font-weight:800;margin-top:7px}.btn{background:var(--blue);color:white;border:0;padding:10px 15px;border-radius:9px;cursor:pointer;font-weight:650;margin:4px 5px 4px 0}
+.btn.secondary{background:#e8eef8;color:#17365d}.btn.green{background:#0f8a68}.btn:disabled{opacity:.5;cursor:not-allowed}
+input,select{border:1px solid #cbd5e1;border-radius:8px;padding:10px;width:100%;background:white;color:#172b4d}
+label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:680px}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}th{background:#f8fafc}
+.tablewrap{overflow:auto}.notice{padding:12px;border-radius:9px;background:#eff6ff;color:#1e40af;margin:10px 0}
+.result{font-size:19px;font-weight:750}.pill{display:inline-block;background:#e0f2fe;color:#075985;border-radius:30px;padding:5px 10px;font-size:12px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.small{font-size:12px}.bar{height:8px;background:#e2e8f0;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:#2563eb}
+canvas{max-height:300px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:8px}nav{display:flex;overflow:auto}nav button{white-space:nowrap;width:auto}.grid{grid-template-columns:1fr 1fr}main{padding:15px}}
+@media(max-width:520px){header{padding:14px}.grid,.formgrid{grid-template-columns:1fr}.stat{font-size:23px}main{padding:12px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="brand">SmartCredit <span>AI</span></div><div class="small">Mashinali o‘qitish asosidagi tahlil</div></header>
+<div class="layout">
+<aside><nav id="nav">
+<button class="active" data-page="home">⌂ Bosh sahifa</button>
+<button data-page="data">▤ Ma’lumotlar</button>
+<button data-page="prepare">⚙ Ma’lumotlarni tayyorlash</button>
+<button data-page="train">◈ Mashinali o‘qitish</button>
+<button data-page="predict">⌁ Bashorat</button>
+<button data-page="evaluate">▥ Baholash</button>
+<button data-page="explain">ⓘ Tushuntirish</button>
+<button data-page="report">⇩ Hisobot</button>
+</nav></aside>
+<main>
+<section id="home" class="page active">
+<h1>SmartCredit AI</h1><p class="muted">Kredit xavfini mashinali o‘qitish yordamida baholash uchun ta’limiy platforma.</p>
+<div class="grid">
+<div class="card"><div class="muted">Ma’lumotlar qatori</div><div class="stat" id="statRows">0</div></div>
+<div class="card"><div class="muted">Model holati</div><div class="stat" id="statModel">O‘qitilmagan</div></div>
+<div class="card"><div class="muted">Algoritm</div><div class="stat" id="statAlgo">—</div></div>
+</div>
+<div class="card"><h2>Loyihaning maqsadi</h2><p>Ushbu ilova mijozning daromadi, xarajatlari, mavjud qarzi, kredit summasi va kredit tarixini tahlil qilib, kreditni qaytara olmaslik ehtimolini hisoblaydi.</p><div class="notice">Eslatma: namunaviy dataset sun’iy yaratiladi. Natijalar bankning haqiqiy statistikasi emas va real kredit qarori uchun ishlatilmasligi kerak.</div></div>
+<div class="card"><h2>Ishni boshlash</h2><p>1. CSV yuklang yoki namunaviy ma’lumot yarating. 2. Ma’lumotlarni tekshiring. 3. Modelni o‘qiting. 4. Test natijalarini baholang. 5. Yangi mijoz uchun bashorat oling.</p></div>
+</section>
+
+<section id="data" class="page">
+<h1>Ma’lumotlar</h1><p class="muted">CSV yuklang yoki xavfsiz sun’iy namunaviy ma’lumot yarating.</p>
+<div class="card"><div class="actions"><button class="btn green" onclick="generate()">600 ta namunaviy qator yaratish</button><a class="btn secondary" href="/api/sample.csv">Namuna CSV yuklab olish</a></div>
+<label>CSV fayl tanlang</label><input type="file" id="csvFile" accept=".csv"><button class="btn" onclick="uploadCsv()">CSV yuklash</button><div id="dataMsg" class="notice">CSV ustunlari: age, monthly_income, monthly_expenses, existing_debt, loan_amount, loan_term, credit_history, employment_years, default.</div></div>
+<div class="card"><h2>Ma’lumotlar jadvali</h2><div id="dataSummary" class="muted">Ma’lumotlar hali yuklanmagan.</div><div class="tablewrap" id="dataTable"></div></div>
+</section>
+
+<section id="prepare" class="page">
+<h1>Ma’lumotlarni tayyorlash</h1><p class="muted">Model pipeline ichida bajariladigan qayta ishlash bosqichlari.</p>
+<div class="card"><button class="btn" onclick="prepareData()">Ma’lumotlarni tahlil qilish</button><div id="prepOutput"></div></div>
+<div class="card"><h2>Qayta ishlash usullari</h2><ul><li>Sonli bo‘sh qiymatlar median bilan to‘ldiriladi.</li><li>Kategorik bo‘sh qiymatlar eng ko‘p uchraydigan qiymat bilan to‘ldiriladi.</li><li>Kategorik belgilar One-Hot Encoding bilan kodlanadi.</li><li>Sonli belgilar StandardScaler bilan standartlashtiriladi.</li></ul><div class="notice">Bu amallar model pipeline ichida fit faqat o‘quv to‘plamida bajarilishi orqali test ma’lumotlariga sizib o‘tishning oldi olinadi.</div></div>
+</section>
+
+<section id="train" class="page">
+<h1>Mashinali o‘qitish</h1><p class="muted">Algoritmni tanlang va modelni o‘quv ma’lumotlarida o‘qiting.</p>
+<div class="card"><div class="formgrid"><div><label>Algoritm</label><select id="algorithm"><option>Random Forest</option><option>Logistic Regression</option><option>Decision Tree</option></select></div><div><label>Test to‘plami ulushi</label><select id="testSize"><option value=".2">20%</option><option value=".25">25%</option><option value=".3">30%</option></select></div></div><button class="btn" onclick="trainModel()">Modelni o‘qitish</button><div id="trainMsg" class="notice">Model hali o‘qitilmagan.</div></div>
+</section>
+
+<section id="predict" class="page">
+<h1>Bashorat</h1><p class="muted">Yangi mijoz ma’lumotlarini kiriting. Natija o‘qitilgan model orqali hisoblanadi.</p>
+<div class="card"><div class="formgrid">
+<div><label>Yoshi</label><input id="age" type="number" value="35" min="18" max="100"></div>
+<div><label>Oylik daromad (so‘m)</label><input id="monthly_income" type="number" value="7000000"></div>
+<div><label>Oylik xarajat (so‘m)</label><input id="monthly_expenses" type="number" value="3500000"></div>
+<div><label>Mavjud qarz (so‘m)</label><input id="existing_debt" type="number" value="2000000"></div>
+<div><label>Kredit summasi (so‘m)</label><input id="loan_amount" type="number" value="15000000"></div>
+<div><label>Kredit muddati (oy)</label><input id="loan_term" type="number" value="24"></div>
+<div><label>Kredit tarixi</label><select id="credit_history"><option value="yaxshi">Yaxshi</option><option value="o‘rtacha">O‘rtacha</option><option value="yomon">Yomon</option></select></div>
+<div><label>Ish tajribasi (yil)</label><input id="employment_years" type="number" value="5" step=".1"></div>
+</div><button class="btn" onclick="predict()">Bashoratni hisoblash</button><div id="predictionResult"></div></div>
+</section>
+
+<section id="evaluate" class="page">
+<h1>Modelni baholash</h1><p class="muted">Ko‘rsatkichlar alohida test ma’lumotlarida hisoblanadi.</p>
+<div class="card"><button class="btn" onclick="evaluateModel()">Test natijalarini hisoblash</button><div id="metrics" class="grid"></div></div>
+<div class="grid"><div class="card"><h2>Confusion Matrix</h2><div id="cm"></div></div><div class="card"><h2>ROC egri chizig‘i</h2><canvas id="rocChart"></canvas></div></div>
+<div class="card"><h2>Belgilar ahamiyati</h2><div id="importance"></div></div>
+</section>
+
+<section id="explain" class="page">
+<h1>Tushuntirish</h1>
+<div class="card"><h2>Random Forest qanday ishlaydi?</h2><p>Random Forest ko‘plab qaror daraxtlarini yaratadi. Har bir daraxt ma’lumotlarni mustaqil tahlil qiladi, so‘ng natijalar birlashtirilib yakuniy sinf va ehtimollik hisoblanadi.</p></div>
+<div class="card"><h2>Algoritmlar</h2><p><b>Random Forest:</b> bir nechta qaror daraxtlari natijalarini birlashtiradi.</p><p><b>Decision Tree:</b> belgilar bo‘yicha ketma-ket shartlar asosida qaror chiqaradi.</p><p><b>Logistic Regression:</b> belgilar kombinatsiyasi asosida sinfga tegishlilik ehtimolini hisoblaydi.</p></div>
+<div class="card"><h2>Natijaga ta’sir qiluvchi belgilar</h2><p>Baholash bo‘limidagi Feature Importance modeli uchun muhim belgilarni ko‘rsatadi. Bu umumiy ahamiyat bo‘lib, sabab-oqibatni isbotlamaydi.</p><div class="notice">Model sun’iy ma’lumotlarda o‘qitilgan bo‘lsa, undagi qonuniyatlar haqiqiy bank mijozlariga to‘liq mos kelmasligi mumkin.</div></div>
+</section>
+
+<section id="report" class="page">
+<h1>Hisobot</h1><p class="muted">Joriy sessiyada olingan bashoratlar.</p><div class="card"><button class="btn" onclick="loadReport()">Hisobotni yangilash</button><a class="btn secondary" href="/api/report.csv">CSV yuklab olish</a><div class="tablewrap" id="reportTable"></div></div>
+</section>
+</main></div>
+<script>
+const $=id=>document.getElementById(id);
+async function api(url,opts={}){let r=await fetch(url,opts);let j=await r.json();if(!r.ok)throw Error(j.detail||"Xatolik yuz berdi");return j}
+function showMsg(id,msg){$(id).textContent=msg}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.page).classList.add("active")});
+function table(rows){if(!rows||!rows.length)return "<p class='muted'>Jadval bo‘sh.</p>";let cols=Object.keys(rows[0]);return `<table><thead><tr>${cols.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${r[c]??"—"}</td>`).join("")}</tr>`).join("")}</tbody></table>`}
+async function refresh(){try{let s=await api("/api/status");$("statRows").textContent=s.rows;$("statModel").textContent=s.model_trained?"O‘qitilgan":"O‘qitilmagan";$("statAlgo").textContent=s.model_info.algorithm||"—";if(s.dataset_loaded)await loadData()}catch(e){}}
+async function generate(){try{let d=await api("/api/generate-sample?rows=600",{method:"POST"});showMsg("dataMsg",d.message);await loadData();await refresh()}catch(e){alert(e.message)}}
+async function uploadCsv(){let f=$("csvFile").files[0];if(!f)return alert("CSV faylni tanlang.");let fd=new FormData();fd.append("file",f);try{let d=await api("/api/upload",{method:"POST",body:fd});showMsg("dataMsg",d.message);await loadData();await refresh()}catch(e){alert(e.message)}}
+async function loadData(){try{let d=await api("/api/data");$("dataSummary").textContent=`${d.rows} qator | ${d.columns.length} ustun | default sinflari: ${JSON.stringify(d.class_counts)}`;$("dataTable").innerHTML=table(d.preview)}catch(e){$("dataSummary").textContent=e.message}}
+async function prepareData(){try{let d=await api("/api/preprocess",{method:"POST"});$("prepOutput").innerHTML=`<p><b>Qatorlar:</b> ${d.rows}</p><p><b>Bo‘sh qiymatlar:</b></p>${table(Object.entries(d.missing).map(([ustun,soni])=>({ustun,soni})))}<p><b>Bajariladigan bosqichlar:</b></p><ul>${d.steps.map(x=>`<li>${x}</li>`).join("")}</ul>`}catch(e){alert(e.message)}}
+async function trainModel(){try{let a=$("algorithm").value,t=$("testSize").value;let d=await api(`/api/train?algo=${encodeURIComponent(a)}&test_size=${t}`,{method:"POST"});showMsg("trainMsg",`${d.message} O‘quv qatorlari: ${d.train_rows}; test qatorlari: ${d.test_rows}.`);await refresh()}catch(e){showMsg("trainMsg",e.message)}}
+async function predict(){let keys=["age","monthly_income","monthly_expenses","existing_debt","loan_amount","loan_term","employment_years"];let p={};keys.forEach(k=>p[k]=Number($(k).value));p.credit_history=$("credit_history").value;try{let d=await api("/api/predict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});$("predictionResult").innerHTML=`<div class="notice"><div class="result">Xavf darajasi: ${d.risk}</div><p>Kreditni qaytara olmaslik ehtimoli: <b>${(d.default_probability*100).toFixed(1)}%</b></p><p>Model sinfi: <b>${d.prediction}</b> (${d.prediction===1?"Qaytara olmaslik xavfi":"Qaytarish ehtimoli yuqoriroq"})</p>${d.explanation}</div>`;await loadReport()}catch(e){$("predictionResult").innerHTML=`<div class="notice">${e.message}</div>`}}
+let rocChart;
+async function evaluateModel(){try{let d=await api("/api/evaluate",{method:"POST"});let m=d.metrics;$("metrics").innerHTML=Object.entries(m).map(([k,v])=>`<div class="card"><div class="muted">${k.toUpperCase()}</div><div class="stat">${v===null?"—":(v*100).toFixed(1)+"%"}</div></div>`).join("");$("cm").innerHTML=table([{haqiqiy:"0 — qaytargan",bashorat_0:d.confusion_matrix[0][0],bashorat_1:d.confusion_matrix[0][1]},{haqiqiy:"1 — qaytara olmagan",bashorat_0:d.confusion_matrix[1][0],bashorat_1:d.confusion_matrix[1][1]}]);if(rocChart)rocChart.destroy();rocChart=new Chart($("rocChart"),{type:"line",data:{datasets:[{label:"ROC",data:d.roc_curve.map(p=>({x:p.fpr,y:p.tpr})),showLine:true,borderColor:"#2563eb"},{label:"Tasodifiy bazaviy chiziq",data:[{x:0,y:0},{x:1,y:1}],showLine:true,borderDash:[5,5],borderColor:"#94a3b8"}]},options:{scales:{x:{type:"linear",min:0,max:1,title:{display:true,text:"False Positive Rate"}},y:{min:0,max:1,title:{display:true,text:"True Positive Rate"}}}}});$("importance").innerHTML=d.importance.map(x=>`<p>${x.feature} <b>${(x.importance*100).toFixed(2)}%</b></p><div class="bar"><i style="width:${Math.max(0,Math.min(100,x.importance*100))}%"></i></div>`).join("")||"Ahamiyat hisoblanmadi."; }catch(e){alert(e.message)}}
+async function loadReport(){try{let d=await api("/api/report");$("reportTable").innerHTML=table(d.items)}catch(e){alert(e.message)}}
+refresh();
+</script>
+</body></html>
